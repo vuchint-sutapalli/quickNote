@@ -1,0 +1,49 @@
+{
+	"manifest_version": 3,
+	"name": "QuickNoteX",
+	"version": "1.0.0",
+	"description": "Minimal Chrome extension for developers and students to quickly capture notes with formatting, metadata, and visual cues.",
+	"permissions": [
+		"activeTab",
+		"storage",
+		"contextMenus",
+		"scripting",
+		"identity",
+		"identity.email"
+	],
+	"oauth2": {
+		"client_id": "426082688345-t57n1igsdh1j46nh6hkflquuq89gqkid.apps.googleusercontent.com",
+		"scopes": ["profile", "email"]
+	},
+	"host_permissions": ["https://*/*", "http://*/*"],
+	"background": {
+		"service_worker": "background/background.js",
+		"type": "module"
+	},
+	"content_scripts": [
+		{
+			"matches": ["<all_urls>"],
+			"js": ["content/content.js"],
+			"css": ["content/content.css"]
+		}
+	],
+	"action": {
+		"default_popup": "popup/popup.html",
+		"default_title": "QuickNoteX"
+	},
+	"icons": {
+		"16": "assets/icons/icon.png",
+		"32": "assets/icons/icon.png",
+		"48": "assets/icons/icon.png",
+		"128": "assets/icons/icon.png"
+	},
+	"web_accessible_resources": [
+		{
+			"resources": [
+				"permissions/permissions.html",
+				"permissions/permissions.js"
+			],
+			"matches": ["<all_urls>"]
+		}
+	]
+}

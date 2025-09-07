@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>QuickNoteX</title>
+		<link rel="stylesheet" href="./plugin/easymde.min.css" />
+		<link rel="stylesheet" href="./popup.css" />
+	</head>
+	<body>
+		<div class="container">
+			<header class="header">
+				<h1 class="title">QuickNoteX</h1>
+				<div class="header-actions">
+					<button id="themeToggle" class="icon-btn" title="Toggle Theme">
+						<!-- SVG will be inserted by JS -->
+					</button>
+					<div id="user-profile" class="user-profile hidden">
+						<img id="user-avatar" src="" alt="User Avatar" />
+						<button id="signOutBtn" class="btn btn-secondary">Sign Out</button>
+					</div>
+					<button id="signInBtn" class="btn btn-primary">Sign In</button>
+				</div>
+			</header>
+
+			<main class="main-content hidden">
+				<div class="form-section">
+					<input
+						type="text"
+						id="noteTitle"
+						class="note-input"
+						placeholder="Note Title"
+					/>
+					<div class="editor-wrapper">
+						<textarea id="noteContent"></textarea>
+						<button id="voiceBtn" class="icon-btn" title="Voice to Text">
+							<!-- Mic SVG -->
+						</button>
+					</div>
+
+					<div class="metadata-grid">
+						<input
+							type="text"
+							id="noteTags"
+							class="note-input"
+							placeholder="Tags (comma-separated)"
+						/>
+						<input
+							type="text"
+							id="noteSource"
+							class="note-input"
+							placeholder="Source URL"
+						/>
+					</div>
+
+					<div class="toolbar">
+						<div class="color-palette">
+							<button
+								class="color-btn active"
+								data-color="default"
+								title="Default"
+							></button>
+							<button
+								class="color-btn"
+								data-color="red"
+								title="Red"
+							></button>
+							<button
+								class="color-btn"
+								data-color="green"
+								title="Green"
+							></button>
+							<button
+								class="color-btn"
+								data-color="blue"
+								title="Blue"
+							></button>
+							<button
+								class="color-btn"
+								data-color="yellow"
+								title="Yellow"
+							></button>
+						</div>
+						<div class="tool-actions">
+							<button id="starToggle" class="icon-btn" title="Star Note">
+								<!-- Star SVG -->
+							</button>
+						</div>
+					</div>
+				</div>
+
+				<div id="livePreview" class="note-preview hidden">
+					<div id="previewContent" class="note-content-preview"></div>
+				</div>
+
+				<div class="action-buttons">
+					<button id="clearBtn" class="btn btn-secondary">Clear</button>
+					<button id="saveBtn" class="btn btn-primary" disabled>
+						Save Note
+					</button>
+				</div>
+			</main>
+
+			<section id="lastNoteSection" class="hidden">
+				<h2 class="section-title">Last Saved Note</h2>
+				<div id="lastNotePreview" class="note-preview note-default">
+					<div class="note-header">
+						<h3 class="note-title"></h3>
+						<span class="note-time"></span>
+					</div>
+					<p class="note-content"></p>
+					<p class="note-tags"></p>
+					<div class="note-actions">
+						<button class="icon-btn star-btn" title="Star this note"></button>
+						<button class="icon-btn edit-btn" title="Edit this note"></button>
+					</div>
+				</div>
+			</section>
+		</div>
+
+		<div id="toastContainer"></div>
+
+		<script src="plugin/easymde.min.js" type="text/javascript"></script>
+		<script src="popup.js" type="module"></script>
+	</body>
+</html>
